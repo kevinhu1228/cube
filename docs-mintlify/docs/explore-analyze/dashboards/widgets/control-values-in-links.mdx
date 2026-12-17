@@ -144,6 +144,10 @@ A filter that fills a range sets one parameter for each end:
 `p_start_date=2026-01-01&p_end_date=2026-01-31`. A **SQL expression**
 parameter always uses its default, so a `p_` for it changes nothing.
 
+An empty value, such as `p_min_orders=`, opens the filter on the parameter's
+default instead of the value saved on the filter. Resetting the filter, or
+emptying its value, writes this empty value when the filter has a saved value.
+
 ## Time granularity switchers
 
 `tg_<semantic_view>.<dimension>` sets a [time granularity
