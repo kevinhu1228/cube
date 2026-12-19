@@ -9,7 +9,7 @@ Each entry in a Navigation is an **item**, and each item has a **target**, one o
 
 - **Tab** — shows a tab of a tabs container on this dashboard.
 - **URL** — opens a web page or a path on this site.
-- **Dashboard** — opens another dashboard, or applies control values to this one, optionally passing the values the viewer has picked along.
+- **Dashboard** — opens another dashboard, or applies control values to this one. It can also forward the current control values ([Dashboard items](#dashboard-items)).
 
 ## Adding a Navigation
 
@@ -50,7 +50,7 @@ The style also sets the Navigation's size when you save it:
 - A **Vertical list** is as tall as it takes to show every item, and grows or shrinks as you add or remove items.
 - **Tabs** and **Horizontal list** are one row tall.
 
-A Navigation resizes by width only, and never narrows below 2 columns. The **Tabs** style is taller than its one row, so it draws into the gap below it, the way a tabs container's strip does: a tabs container placed right below it, with its own strip hidden, sits flush under the Navigation, as if the strip were its own.
+A Navigation resizes by width only, and never narrows below 2 columns. The **Tabs** style is taller than its one row, so it draws into the gap below it ([Edge cases](#edge-cases) covers one on the bottom row of a grid), the way a tabs container's strip does: a tabs container placed right below it, with its own strip hidden, sits flush under the Navigation, as if the strip were its own.
 
 A label too long for its item is cut with an ellipsis; hover the item to read it whole in a tooltip. A disabled item's tooltip gives the reason it is disabled instead, cut label or not.
 
@@ -82,7 +82,7 @@ Pick the tabs container in **Tabs widget**, which lists every tabs container on 
 
 {/* TODO: screenshot — an open Tab item with the Tabs widget list open on its containers and New Tabs widget */}
 
-The last option of **Tabs widget** is **New Tabs widget**. While it is picked, **Tab** gives way to the hint *Save adds one below this Navigation*. **Save** then adds a tabs container with a single tab, **Tab 1**, full width, right below the Navigation, points the item at that tab and hides the new container's own strip. **Cancel** adds nothing. On a dashboard with no tabs container, it is the only option.
+The last option of **Tabs widget** is **New Tabs widget**. While it is picked, **Tab** gives way to the hint *Save adds one below this Navigation*. **Save** then adds a tabs container with a single tab, **Tab 1**, full width, right below the Navigation ([Edge cases](#edge-cases) covers a Navigation inside a container), points the item at that tab and hides the new container's own strip. **Cancel** adds nothing. On a dashboard with no tabs container, it is the only option.
 
 ### URL items
 
@@ -142,7 +142,7 @@ In the dashboard builder, a **Tab** item shows its tab, and a **This dashboard**
 
 ### Which item is current
 
-A **Tab** item is current when its container shows its tab and every tab that holds that container is shown too. **URL** and **Dashboard** items are never current. A Navigation driving two containers has a current item for each. In the **Tabs** style, its items sit side by side in one row, split into strips: each run of consecutive items pointing at one container's tabs is a strip of its own, which shades its current item if it holds one. A **URL** or **Dashboard** item joins the strip before it, or the first strip when it comes first. A **Dropdown** shows the first current item, or *Go to…* when there is none.
+A **Tab** item is current when its container shows its tab and every tab that holds that container is shown too ([Edge cases](#edge-cases) covers several items on one tab). **URL** and **Dashboard** items are never current. A Navigation driving two containers has a current item for each. In the **Tabs** style, its items sit side by side in one row, split into strips: each run of consecutive items pointing at one container's tabs is a strip of its own, which shades its current item if it holds one. A **URL** or **Dashboard** item joins the strip before it, or the first strip when it comes first. A **Dropdown** shows the first current item, or *Go to…* when there is none.
 
 Opening the dashboard with a `tab_` parameter in its URL marks that tab's item current.
 
