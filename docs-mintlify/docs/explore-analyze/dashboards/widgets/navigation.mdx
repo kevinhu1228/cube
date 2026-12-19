@@ -111,7 +111,7 @@ A dashboard other than an [app](/docs/explore-analyze/apps) applies a custom val
 - **A dashboard you can edit that doesn't require review**: **Save** allows the fields on the target's Dynamic controls widget and publishes that change at once, as drill-through's **Save** does. The fields it will allow are named under the custom values, above **Label**. A target that was never published gets the change in its draft only, and viewers can open it from the Navigation once it is published.
 - **A dashboard you can only view, or one that requires review**: ask its owner, named under the custom values, to allow the fields, and to set a slug if it has none. **Save** stays disabled until the owner does.
 
-An app has no controls to allow fields on, so **Save** allows no field on it, whatever your access. The app applies each **Filter** value to every report it reads, as it applies a [drill-through's](/docs/explore-analyze/dashboards/drill-through#how-the-target-applies-the-values) values, and takes no **Time granularity** or **Field switcher** value. If you can edit an app you converted back into a dashboard in its draft, **Save** allows the fields that draft lacks in the draft, without publishing it, as drill-through's **Save** does.
+An app has no controls to allow fields on, so **Save** allows no field on it ([Edge cases](#edge-cases) covers an app you converted back into a dashboard in its draft). The app applies each **Filter** value to every report it reads, as it applies a [drill-through's](/docs/explore-analyze/dashboards/drill-through#how-the-target-applies-the-values) values, and takes no **Time granularity** or **Field switcher** value.
 
 ### Labels
 
@@ -184,3 +184,4 @@ The [Workbook Agent](/docs/explore-analyze/workbooks/workbook-agent) in the dash
 | An item pointing at another dashboard, while Cube looks that dashboard up | The item is disabled. |
 | No dashboard holds the item's slug, or the viewer can't open it | The item stays disabled and shows the slug instead of a title; its tooltip says no dashboard in this deployment has that slug, naming the slug whole. Clearing or changing a slug that items open warns the author first ([Dashboard slug](/docs/explore-analyze/dashboards#dashboard-slug)). |
 | The lookup of the item's dashboard fails | The item stays disabled; its tooltip asks the viewer to try again in a moment. |
+| An app target you can edit, converted back into a dashboard in its draft | **Save** allows the fields the draft lacks, in the draft only, without publishing it, as drill-through's **Save** does. |
